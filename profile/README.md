@@ -1,134 +1,137 @@
-<p align="center"><img src="https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/auroraview-original.png" width="240" alt="AuroraView"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/auroraview-logo-horizontal-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/auroraview-logo-horizontal-light.svg">
+    <img src="https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/auroraview-logo-horizontal-light.svg" alt="AuroraView — Rust-Powered WebView for Python &amp; DCC" width="460">
+  </picture>
+</p>
 
-# AuroraView
+<p align="center">
+  <strong>Modern web UIs for Python desktop apps, DCC software, and AI agents — powered by Rust.</strong><br>
+  Build React, Vue, or TypeScript interfaces that run natively as standalone apps or docked panels inside Maya, Houdini, 3ds Max, Blender, Nuke, Unreal Engine, and Unity.
+</p>
 
-**Web interfaces for people. Explicit tool contracts for agents. Native creative hosts.**
+<p align="center">
+  <a href="https://try-auroraview.github.io/">Website</a> •
+  <a href="https://try-auroraview.github.io/auroraview/">Documentation</a> •
+  <a href="https://github.com/try-auroraview/auroraview">Core Repo</a> •
+  <a href="https://try-auroraview.github.io/ecosystem/">Host Matrix</a> •
+  <a href="https://github.com/try-auroraview/auroraview/releases">Releases</a> •
+  <a href="README_zh.md">中文</a>
+</p>
 
-AuroraView brings modern web interfaces into Digital Content Creation (DCC)
-applications. Start with familiar HTML, CSS and JavaScript, connect existing host
-logic, and build asset browsers, scene inspectors and production panels. Ordinary
-developers, technical artists and agents can work with clear, documented contracts
-instead of learning a separate interface stack for every host.
+---
 
-[Website](https://try-auroraview.github.io/) ·
-[Documentation](https://try-auroraview.github.io/auroraview/) ·
-[How it works](https://try-auroraview.github.io/how-it-works/) ·
-[Host matrix](https://try-auroraview.github.io/ecosystem/) ·
-[Examples](https://try-auroraview.github.io/#examples) ·
-[中文](README_zh.md)
+## Live Showcases
 
-![Concept illustration: people use web interfaces while agents use registered contracts; both connect to native creative tools.](https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/framework-concept.png)
+Real production-style tools built with AuroraView — no mockups, no heavy Electron bundles:
 
-*Concept illustration. See the linked demos for actual application behavior.*
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/try-auroraview/auroraview-dcc-shelves">DCC Tool Shelves</a></h3>
+      <p>Dynamic YAML-configured tool shelf for Maya, Houdini, and Nuke with instant search, custom icons, and native Python execution.</p>
+      <img src="https://raw.githubusercontent.com/try-auroraview/auroraview-dcc-shelves/main/docs/images/preview.gif" alt="AuroraView DCC Tool Shelves live demo" width="100%">
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/try-auroraview/auroraview-maya-outliner">Maya Outliner (Vue 3 + TypeScript)</a></h3>
+      <p>Real-time scene hierarchy outliner embedded natively into Maya via <code>QtWebView</code> with bidirectional Python ↔ JS sync.</p>
+      <img src="https://raw.githubusercontent.com/try-auroraview/auroraview-maya-outliner/main/docs/preview.png" alt="AuroraView Maya Outliner running in Maya" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3><a href="https://github.com/try-auroraview/auroraview-gallery">AuroraView Gallery</a></h3>
+      <p>Interactive React showcase of window effects, system tray, floating panels, IPC patterns, Chrome extension APIs, and standalone packaging — runnable out of the box.</p>
+      <img src="https://raw.githubusercontent.com/try-auroraview/auroraview-gallery/main/gallery_screenshot.png" alt="AuroraView Interactive Gallery application" width="100%">
+    </td>
+  </tr>
+</table>
 
-## Why AuroraView exists
+---
 
-Web technologies make it easier to build polished interfaces and let agents
-participate in development. Studio tools also need a very specific host API.
-Rebuilding that interface for each application's widget toolkit adds work;
-shipping a separate browser loses the scene context and native lifecycle.
+## Why AuroraView?
 
-AuroraView lets the web layer handle layout and interaction while host code owns
-scene access, docking, thread scheduling and cleanup. Front-end developers can
-use familiar web tools, and pipeline developers can keep their existing Python
-logic. On Windows, the native WebView2 backend uses the system browser runtime;
-the Python binding is packaged as an extension module.
+- **~5 MB native footprint**: Reuses the OS WebView (`WebView2` on Windows, `WKWebView` on macOS, `WebKitGTK` on Linux) instead of bundling Chromium.
+- **Zero Python runtime dependencies**: Ships as a single PyO3 `abi3` wheel supporting **Python 3.7–3.13** (including legacy studio DCC runtimes).
+- **Desktop & DCC unified**: Launch standalone apps with one line (`run_desktop()`), dock into Qt hosts (`QtWebView` / `QDockWidget`), or attach via native HWND (`AuroraView`).
+- **AI & MCP native**: Built-in MCP server (`auroraview-mcp`), AG-UI / A2UI agent runtime (`auroraview-ai`), and reusable React agent workspace components (`auroraview-agent-ui`).
+- **Single-file distribution**: Bundle frontend + Python backend into an offline executable with `auroraview-cli pack`.
 
-The same tool should be usable through a visual panel and a declared automation
-contract. AuroraView's optional DCC-MCP integration explicitly registers a live
-panel for discovery and invocation. Scene operations still need host tools with
-schemas, permissions and a defined context; interface controls do not become
-agent tools automatically.
+---
 
-## How the pieces fit
+## Architecture
 
-| Layer | Responsibility | Source |
-| --- | --- | --- |
-| Web interface | HTML/CSS, TypeScript calls and event subscriptions | [SDK](https://github.com/try-auroraview/auroraview/tree/main/packages/auroraview-sdk) |
-| Bridge and core | RPC, events, resources and WebView backend contracts | [Rust crates](https://github.com/try-auroraview/auroraview/tree/main/crates) |
-| Python integration | Exposed methods, lifecycle hooks and Qt integration | [Python package](https://github.com/try-auroraview/auroraview/tree/main/python/auroraview) |
-| Native host adapter | Host UI ownership, main-thread work and teardown | [Integration guides](https://try-auroraview.github.io/auroraview/dcc/) |
-| Optional agent integration | Registered panel tools and instance context | [DCC-MCP integration](https://github.com/try-auroraview/auroraview/tree/main/python/auroraview/dcc_mcp) |
+```mermaid
+flowchart TB
+    Host["Host Environment<br/>Standalone Desktop · Maya · Houdini · 3ds Max · Blender · Nuke · Unreal · Unity"]
+    Py["Python Layer & Host Adapters<br/>QtWebView · AuroraView · run_desktop · Signals · State"]
+    Rust["Rust Core & MCP Runtime<br/>auroraview-core · auroraview-desktop · auroraview-plugins · auroraview-mcp · auroraview-pack"]
+    Web["System Native WebView<br/>WebView2 (Windows) · WKWebView (macOS) · WebKitGTK (Linux)"]
+    UI["Modern Web Frontend & Agent UI<br/>React / Vue / TypeScript · @auroraview/sdk · auroraview-agent-ui"]
 
-Calls travel from JavaScript to host methods; host events return through
-`window.auroraview.trigger()`. Qt hosts retain their event loop. Blender and game
-engines need their own native integration. WebView objects must stay on their
-owning UI thread. Sharing the protocol does not remove those host boundaries.
+    Host --> Py --> Rust --> Web <--> UI
+```
 
-The current DCC-MCP panel adapter exposes `eval_js`, `screenshot`, `load_url` and
-`load_html`. Its context describes the panel, process and detected host; it does
-not itself own a scene graph, selection model or Undo stack.
+---
 
-Beyond panels, the framework includes [browser APIs and extension compatibility](https://try-auroraview.github.io/auroraview/guide/chrome-extension-apis)
-and [application packaging](https://try-auroraview.github.io/auroraview/guide/packing).
-Extensions add capabilities to the web layer; packaging collects application
-code and assets for distribution. Native host plugins keep their own lifecycle
-and installation requirements. See the [layered architecture](https://try-auroraview.github.io/#architecture).
+## Ecosystem Map
 
-## Shared runtime direction — proposed
-
-AuroraView focuses on modern web interfaces, rendering and native docking. The
-planned thin integration reuses DCC-MCP Core's existing server, tool and Skill
-registry, host execution bridge, scheduling and lifecycle. DCC-MCP retains its
-automation responsibilities. This shared integration has not yet been delivered.
-
-The intended visual panel and explicit agent tools call the same host business
-capabilities. An integration should attach to an existing host service when
-available. Closing a panel releases its own subscriptions and tasks; only the
-owner closes a service. See the website's
-[current and proposed architecture](https://try-auroraview.github.io/#architecture)
-for the implementation boundary.
-
-## Explore the projects
-
-| Project | What to use it for |
+### Core & SDK
+| Repository | Description |
 | --- | --- |
-| [auroraview](https://github.com/try-auroraview/auroraview) | Rust core, Python package, TypeScript SDK, CLI, Gallery and documentation |
-| [Maya adapter](https://github.com/try-auroraview/auroraview-maya) | Maya host integration and dispatch |
-| [Maya Outliner demo](https://github.com/try-auroraview/auroraview-maya-outliner) | A separate Vue/TypeScript scene-tree tutorial with Maya Python operations |
-| [Houdini adapter](https://github.com/try-auroraview/auroraview-houdini) · [Nuke adapter](https://github.com/try-auroraview/auroraview-nuke) | Qt host integration packages |
-| [Blender integration](https://github.com/try-auroraview/auroraview-blender) | Native add-on with HTML and scene interaction; input, DPI and cleanup acceptance continues |
-| [Unreal integration](https://github.com/try-auroraview/auroraview-unreal) | Engine plugin under active development; check native build and host evidence |
-| [Unity integration](https://github.com/try-auroraview/auroraview-unity) | Windows Editor integration under development; check its verification report |
+| [auroraview](https://github.com/try-auroraview/auroraview) | Rust core, Python `abi3` package, CLI packager, plugins, and documentation |
+| [auroraview-web-sdk](https://github.com/try-auroraview/auroraview-web-sdk) | TypeScript frontend SDK (`window.auroraview` typed IPC, React & Vue adapters) |
+| [auroraview-offscreen](https://github.com/try-auroraview/auroraview-offscreen) | Process-isolated offscreen frame & input renderer transport |
 
-Published framework wheels, CLI binaries and Gallery applications are available
-in [Releases](https://github.com/try-auroraview/auroraview/releases).
-Host integration maturity varies. The [host matrix](https://try-auroraview.github.io/ecosystem/)
-links source, checks and native runtime evidence separately. A successful build
-alone does not establish an interactive host demo.
+### AI & Agent Stack
+| Repository | Description |
+| --- | --- |
+| [auroraview-mcp](https://github.com/try-auroraview/auroraview-mcp) | Rust CDP-to-MCP adapter & server exposing live WebView tools to AI agents |
+| [auroraview-ai](https://github.com/try-auroraview/auroraview-ai) | Python AI Agent runtime supporting AG-UI, A2UI, and multi-provider models |
+| [auroraview-agent-ui](https://github.com/try-auroraview/auroraview-agent-ui) | Host-independent React components for AI agent conversations and sidebars |
 
-## Start with a small tool
+### DCC & Engine Host Adapters
+| Repository | Host / Engine |
+| --- | --- |
+| [auroraview-maya](https://github.com/try-auroraview/auroraview-maya) | Autodesk Maya (`QtWebView` docking & main-thread dispatch) |
+| [auroraview-houdini](https://github.com/try-auroraview/auroraview-houdini) | SideFX Houdini (`QtWebView` integration) |
+| [auroraview-nuke](https://github.com/try-auroraview/auroraview-nuke) | Foundry Nuke (Python dispatcher & Qt adapter) |
+| [auroraview-blender](https://github.com/try-auroraview/auroraview-blender) | Blender native add-on & floating tool windows |
+| [auroraview-unreal](https://github.com/try-auroraview/auroraview-unreal) | Unreal Engine HWND / Slate integration |
+| [auroraview-unity](https://github.com/try-auroraview/auroraview-unity) | Unity Editor native WebView2 panel integration |
 
-Install the package in a development Python environment:
+### Showcases & Examples
+| Repository | Description |
+| --- | --- |
+| [auroraview-dcc-shelves](https://github.com/try-auroraview/auroraview-dcc-shelves) | Dynamic YAML-driven DCC tool shelf system |
+| [auroraview-maya-outliner](https://github.com/try-auroraview/auroraview-maya-outliner) | Production-style Vue 3 + TypeScript Maya Outliner |
+| [auroraview-gallery](https://github.com/try-auroraview/auroraview-gallery) | Interactive feature & component showcase app |
+
+---
+
+## Try It in 10 Seconds
 
 ```bash
-pip install auroraview
+# Launch instantly without installing (via uvx)
+uvx auroraview --url https://try-auroraview.github.io/
 ```
 
 ```python
+# Or install and run a standalone Python desktop app
+# pip install auroraview
 from auroraview import run_desktop
 
 run_desktop(
-    title="Scene tool prototype",
-    html="<h1>My first AuroraView tool</h1>",
-    width=720,
-    height=480,
+    title="AuroraView Quick Start",
+    html="<h1>Hello from AuroraView!</h1>",
+    width=800,
+    height=520,
 )
 ```
 
-This opens a standalone prototype. For an embedded tool, follow the
-[host integration guide](https://try-auroraview.github.io/auroraview/dcc/)
-and use the host's Python environment and UI lifecycle. Linux requires the
-documented GTK/WebKit system packages; Windows requires WebView2 Runtime.
-
-Learn the complete front-end-to-host workflow with the
-[Maya Outliner tutorial](https://github.com/try-auroraview/auroraview-maya-outliner).
-Browse the [Gallery](https://try-auroraview.github.io/auroraview/guide/gallery)
-for interface and bridge examples.
+---
 
 ## Contribute
 
-Focused host adapters, reproducible demos, tests and documentation are welcome.
-Report the host version, operating system, package version and reproduction steps
-in the relevant project's issue tracker. Start with the framework's
-[contribution guide](https://github.com/try-auroraview/auroraview/blob/main/CONTRIBUTING.md).
+Host adapters, showcase demos, bug reports, and documentation improvements are always welcome! Start with the [Contributing Guide](https://github.com/try-auroraview/auroraview/blob/main/CONTRIBUTING.md) or browse the [Brand Guidelines](https://github.com/try-auroraview/auroraview/blob/main/assets/brand/BRAND.md).

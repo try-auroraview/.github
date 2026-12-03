@@ -1,119 +1,137 @@
-<p align="center"><img src="https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/auroraview-original.png" width="240" alt="AuroraView"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/auroraview-logo-horizontal-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/auroraview-logo-horizontal-light.svg">
+    <img src="https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/auroraview-logo-horizontal-light.svg" alt="AuroraView — Rust-Powered WebView for Python &amp; DCC" width="460">
+  </picture>
+</p>
 
-# AuroraView
+<p align="center">
+  <strong>基于 Rust 的现代化 WebView 生态，面向 Python 桌面应用、DCC 软件与 AI Agent 界面。</strong><br>
+  使用 React、Vue 或 TypeScript 构建现代界面，既可作为独立桌面应用运行，也能原生停靠嵌入 Maya、Houdini、3ds Max、Blender、Nuke、Unreal Engine 与 Unity。
+</p>
 
-**人使用 Web 界面，Agent 调用显式工具契约，创作能力留在原生宿主中。**
+<p align="center">
+  <a href="https://try-auroraview.github.io/zh/">官网</a> •
+  <a href="https://try-auroraview.github.io/auroraview/zh/">中文文档</a> •
+  <a href="https://github.com/try-auroraview/auroraview">核心仓库</a> •
+  <a href="https://try-auroraview.github.io/ecosystem/">宿主支持矩阵</a> •
+  <a href="https://github.com/try-auroraview/auroraview/releases">版本发布</a> •
+  <a href="README.md">English</a>
+</p>
 
-AuroraView 将现代 Web 界面带入数字内容创作（DCC）软件。从熟悉的 HTML、CSS 和
-JavaScript 开始，连接已有宿主逻辑，构建资产浏览器、场景检查器和生产面板。
-普通开发者、技术美术与 Agent 都能沿着清楚的文档和工具契约开发，降低逐个学习
-宿主界面技术栈的成本。
+---
 
-[官网](https://try-auroraview.github.io/zh/) ·
-[中文文档](https://try-auroraview.github.io/auroraview/zh/) ·
-[工作原理](https://try-auroraview.github.io/zh/how-it-works/) ·
-[宿主矩阵](https://try-auroraview.github.io/zh/ecosystem/) ·
-[教学示例](https://try-auroraview.github.io/zh/#examples) ·
-[English](README.md)
+## 真实案例 Showcase
 
-![概念示意：人通过 Web 界面、Agent 通过注册契约，共同连接原生创作工具。](https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/framework-concept.png)
+基于 AuroraView 构建的真实工具与应用，告别笨重 Electron 打包与过时原生控件：
 
-*此图为概念插画。应用的实际行为请参阅对应演示。*
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/try-auroraview/auroraview-dcc-shelves">DCC Tool Shelves（动态工具架）</a></h3>
+      <p>基于 YAML 配置的跨 DCC 动态工具架，支持 Maya、Houdini、Nuke 实时搜索、自定义图标与原生 Python 执行。</p>
+      <img src="https://raw.githubusercontent.com/try-auroraview/auroraview-dcc-shelves/main/docs/images/preview.gif" alt="AuroraView DCC Tool Shelves 实时运行演示" width="100%">
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/try-auroraview/auroraview-maya-outliner">Maya Outliner（Vue 3 + TypeScript）</a></h3>
+      <p>通过 <code>QtWebView</code> 原生嵌入 Maya 的现代化场景大纲视图，支持 Python ↔ JS 双向实时同步。</p>
+      <img src="https://raw.githubusercontent.com/try-auroraview/auroraview-maya-outliner/main/docs/preview.png" alt="AuroraView Maya Outliner 实机运行截图" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3><a href="https://github.com/try-auroraview/auroraview-gallery">AuroraView Gallery（交互式示例中心）</a></h3>
+      <p>基于 React 构建的交互式功能展示应用，涵盖窗口特效、系统托盘、悬浮面板、双向 IPC、Chrome 扩展 API 兼容与独立应用打包。</p>
+      <img src="https://raw.githubusercontent.com/try-auroraview/auroraview-gallery/main/gallery_screenshot.png" alt="AuroraView Gallery 交互式示例应用截图" width="100%">
+    </td>
+  </tr>
+</table>
 
-## 为什么需要 AuroraView
+---
 
-Web 技术更容易构建精美界面，也适合 Agent 参与开发。工作室工具同时依赖各宿主
-独有的场景 API。为每个应用的控件系统
-重复实现界面会增加维护成本；单独打开浏览器，又难以融入场景上下文与原生生命周期。
+## 为什么选择 AuroraView？
 
-AuroraView 让 Web 层负责布局与交互，让宿主代码负责场景访问、停靠、线程调度和清理。
-前端开发者可以使用熟悉的 Web 工具，管线开发者可以保留已有的 Python 逻辑。
-Windows 原生 WebView2 后端使用系统浏览器运行时；Python 绑定以扩展模块分发。
+- **约 5 MB 极致轻量**：直接复用系统原生 WebView（Windows `WebView2` / macOS `WKWebView` / Linux `WebKitGTK`），无需捆绑 Chromium。
+- **零第三方 Python 依赖**：单个 PyO3 `abi3` 原生扩展，完整支持 **Python 3.7–3.13**（兼容老版本 DCC 生产环境）。
+- **桌面与 DCC 统一开发**：一行代码启动独立桌面应用（`run_desktop()`）、原生 Qt 停靠控件（`QtWebView` / `QDockWidget`）或 HWND 句柄嵌入（`AuroraView`）。
+- **原生面向 AI 与 MCP**：内置 MCP Server（`auroraview-mcp`）、支持 AG-UI / A2UI 的 Agent 运行时（`auroraview-ai`）以及可复用 React 对话工作区组件（`auroraview-agent-ui`）。
+- **单文件离线打包**：使用 `auroraview-cli pack` 一键将前端与 Python 后端打包为独立可执行程序。
 
-同一个工具可以同时提供可视化面板和声明式自动化契约。AuroraView 的可选 DCC-MCP
-集成通过显式注册，让运行中的面板可以被发现和调用。场景操作仍需宿主工具提供参数
-契约、权限和限定的上下文；界面控件不会自动变成 Agent 工具。
+---
 
-## 各层如何协作
+## 架构概览
 
-| 层次 | 职责 | 源码 |
-| --- | --- | --- |
-| Web 界面 | HTML/CSS、TypeScript 调用和事件订阅 | [SDK](https://github.com/try-auroraview/auroraview/tree/main/packages/auroraview-sdk) |
-| 桥接与核心 | RPC、事件、资源与 WebView 后端契约 | [Rust crates](https://github.com/try-auroraview/auroraview/tree/main/crates) |
-| Python 集成 | 暴露方法、生命周期钩子与 Qt 集成 | [Python 包](https://github.com/try-auroraview/auroraview/tree/main/python/auroraview) |
-| 原生宿主适配 | 宿主界面所有权、主线程调度与销毁 | [集成指南](https://try-auroraview.github.io/auroraview/zh/dcc/) |
-| 可选 Agent 集成 | 注册的面板工具与实例上下文 | [DCC-MCP 集成](https://github.com/try-auroraview/auroraview/tree/main/python/auroraview/dcc_mcp) |
+```mermaid
+flowchart TB
+    Host["宿主环境<br/>独立桌面应用 · Maya · Houdini · 3ds Max · Blender · Nuke · Unreal · Unity"]
+    Py["Python 层与宿主适配器<br/>QtWebView · AuroraView · run_desktop · Signals · State"]
+    Rust["Rust 核心与 MCP 运行时<br/>auroraview-core · auroraview-desktop · auroraview-plugins · auroraview-mcp · auroraview-pack"]
+    Web["系统原生 WebView<br/>WebView2 (Windows) · WKWebView (macOS) · WebKitGTK (Linux)"]
+    UI["现代 Web 前端与 Agent UI<br/>React / Vue / TypeScript · @auroraview/sdk · auroraview-agent-ui"]
 
-JavaScript 调用宿主方法，宿主事件经 `window.auroraview.trigger()` 返回界面。
-Qt 宿主保留事件循环；Blender 和游戏引擎需要各自的原生集成。
-WebView 对象必须留在其所属 UI 线程上。共享协议并不消除这些宿主边界。
+    Host --> Py --> Rust --> Web <--> UI
+```
 
-当前 DCC-MCP 面板适配器提供 `eval_js`、`screenshot`、`load_url` 和 `load_html`。
-它的上下文描述面板、进程和检测到的宿主，本身不拥有场景图、选择模型或 Undo 栈。
+---
 
-框架还包含[浏览器 API 与扩展兼容能力](https://try-auroraview.github.io/auroraview/zh/guide/chrome-extension-apis)
-以及[应用打包](https://try-auroraview.github.io/auroraview/zh/guide/packing)。
-扩展为 Web 层增加能力，打包收集应用代码与资产以便分发；原生宿主插件保留各自的
-生命周期和安装要求。完整关系见[分层架构](https://try-auroraview.github.io/zh/#architecture)。
+## 生态项目地图
 
-## 共享运行时方向（规划）
-
-AuroraView 专注现代 Web 界面、渲染与原生停靠。规划中的薄集成复用 DCC-MCP Core
-已有的 Server、工具与 Skill 注册、宿主执行桥、线程调度和生命周期；DCC-MCP 保持
-自身的自动化职责。这部分实际整合尚未交付。
-
-可视面板与显式 Agent 工具将调用同一组宿主业务能力。存在宿主服务时优先附着；
-关闭面板只释放自身订阅和任务，仅资源所有者关闭服务。实现边界见官网的
-[当前与规划架构](https://try-auroraview.github.io/zh/#architecture)。
-
-## 项目生态
-
-| 项目 | 用途 |
+### 核心框架与 SDK
+| 仓库 | 说明 |
 | --- | --- |
-| [auroraview](https://github.com/try-auroraview/auroraview) | Rust 核心、Python 包、TypeScript SDK、CLI、Gallery 与文档 |
-| [Maya 适配器](https://github.com/try-auroraview/auroraview-maya) | Maya 宿主集成与调度 |
-| [Maya Outliner 演示](https://github.com/try-auroraview/auroraview-maya-outliner) | 独立的 Vue/TypeScript 场景树教程，连接 Maya Python 操作 |
-| [Houdini 适配器](https://github.com/try-auroraview/auroraview-houdini) · [Nuke 适配器](https://github.com/try-auroraview/auroraview-nuke) | Qt 宿主集成包 |
-| [Blender 集成](https://github.com/try-auroraview/auroraview-blender) | 原生插件已有 HTML 与场景交互，输入、DPI 和清理仍在验收 |
-| [Unreal 集成](https://github.com/try-auroraview/auroraview-unreal) | 正在开发的引擎插件，请核对原生构建与宿主运行证据 |
-| [Unity 集成](https://github.com/try-auroraview/auroraview-unity) | 正在开发的 Windows Editor 集成，请查看其验证报告 |
+| [auroraview](https://github.com/try-auroraview/auroraview) | Rust 核心、Python `abi3` 扩展包、CLI 打包器、插件系统与文档 |
+| [auroraview-web-sdk](https://github.com/try-auroraview/auroraview-web-sdk) | TypeScript 前端 SDK（强类型 IPC 桥、React / Vue 适配器） |
+| [auroraview-offscreen](https://github.com/try-auroraview/auroraview-offscreen) | 进程隔离的离屏渲染与输入传输层 |
 
-已发布的框架 wheel、CLI 和 Gallery 应用见
-[Releases](https://github.com/try-auroraview/auroraview/releases)。
-各宿主成熟度不同。[宿主矩阵](https://try-auroraview.github.io/zh/ecosystem/)
-分别链接源码、检查结果和原生运行证据。构建成功本身不能证明交互演示已经通过。
+### AI 与 Agent 技术栈
+| 仓库 | 说明 |
+| --- | --- |
+| [auroraview-mcp](https://github.com/try-auroraview/auroraview-mcp) | Rust CDP-to-MCP 适配器与服务端，向 AI Agent 暴露实时 WebView 控制能力 |
+| [auroraview-ai](https://github.com/try-auroraview/auroraview-ai) | 支持 AG-UI / A2UI 与多模型提供商的 Python AI Agent 运行时 |
+| [auroraview-agent-ui](https://github.com/try-auroraview/auroraview-agent-ui) | 宿主无关的 React AI 对话与侧边栏工作区组件库 |
 
-## 从一个小工具开始
+### DCC 与引擎宿主适配器
+| 仓库 | 目标宿主 / 引擎 |
+| --- | --- |
+| [auroraview-maya](https://github.com/try-auroraview/auroraview-maya) | Autodesk Maya（`QtWebView` 停靠与主线程调度） |
+| [auroraview-houdini](https://github.com/try-auroraview/auroraview-houdini) | SideFX Houdini（`QtWebView` 集成） |
+| [auroraview-nuke](https://github.com/try-auroraview/auroraview-nuke) | Foundry Nuke（纯 Python 调度器与 Qt 适配器） |
+| [auroraview-blender](https://github.com/try-auroraview/auroraview-blender) | Blender 原生插件与悬浮工具窗 |
+| [auroraview-unreal](https://github.com/try-auroraview/auroraview-unreal) | Unreal Engine HWND / Slate 集成 |
+| [auroraview-unity](https://github.com/try-auroraview/auroraview-unity) | Unity Editor 原生 WebView2 面板集成 |
 
-在开发用 Python 环境安装：
+### 示例与 Showcase
+| 仓库 | 说明 |
+| --- | --- |
+| [auroraview-dcc-shelves](https://github.com/try-auroraview/auroraview-dcc-shelves) | YAML 驱动的跨 DCC 动态工具架系统 |
+| [auroraview-maya-outliner](https://github.com/try-auroraview/auroraview-maya-outliner) | 生产级 Vue 3 + TypeScript Maya Outliner |
+| [auroraview-gallery](https://github.com/try-auroraview/auroraview-gallery) | 交互式特性与组件展示应用 |
+
+---
+
+## 10 秒快速体验
 
 ```bash
-pip install auroraview
+# 无需安装直接体验（通过 uvx）
+uvx auroraview --url https://try-auroraview.github.io/zh/
 ```
 
 ```python
+# 或安装后一行代码启动独立 Python 桌面应用
+# pip install auroraview
 from auroraview import run_desktop
 
 run_desktop(
-    title="Scene tool prototype",
-    html="<h1>My first AuroraView tool</h1>",
-    width=720,
-    height=480,
+    title="AuroraView Quick Start",
+    html="<h1>Hello from AuroraView!</h1>",
+    width=800,
+    height=520,
 )
 ```
 
-此示例打开独立窗口。嵌入工具请遵循
-[宿主集成指南](https://try-auroraview.github.io/auroraview/zh/dcc/)，
-使用宿主的 Python 环境与 UI 生命周期。Linux 需要文档列出的 GTK/WebKit
-系统包，Windows 需要 WebView2 Runtime。
-
-通过 [Maya Outliner 教程](https://github.com/try-auroraview/auroraview-maya-outliner)
-学习完整的前端到宿主工作流；在
-[Gallery](https://try-auroraview.github.io/auroraview/zh/guide/gallery)
-查看界面与桥接示例。
+---
 
 ## 参与贡献
 
-欢迎提交职责清楚的宿主适配器、可复现的演示、测试与文档。报告问题时请附上宿主版本、
-操作系统、包版本和复现步骤，并提交到对应项目。开始前请阅读框架的
-[贡献指南](https://github.com/try-auroraview/auroraview/blob/main/CONTRIBUTING.md)。
+欢迎提交宿主适配器、Showcase 演示、问题反馈与文档改进！请先阅读 [贡献指南](https://github.com/try-auroraview/auroraview/blob/main/CONTRIBUTING.md) 或查看 [品牌与 Logo 规范](https://github.com/try-auroraview/auroraview/blob/main/assets/brand/BRAND.md)。

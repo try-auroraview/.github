@@ -1,11 +1,23 @@
-# AuroraView brand source
+# AuroraView Brand Identity (v2)
 
-The profile displays the original repository PNG without changing its geometry.
-The authoritative source is [assets/icons/auroraview-logo-text.png](https://github.com/try-auroraview/auroraview/blob/2212459651b7eee39645755fc09fa600667148b2/assets/icons/auroraview-logo-text.png), also used as the documentation logo.
+The canonical lossless SVG masters and export pipeline live in [`try-auroraview/auroraview/assets/brand/`](https://github.com/try-auroraview/auroraview/tree/main/assets/brand).
 
-Its SHA256 is `18a69d6feb6bda0c778e6a352d96e08c1ebd77ce1e6d7bab1a0e666361bd1f3c`.
-The larger symbol is [assets/images/auroraview-logo.png](https://github.com/try-auroraview/auroraview/blob/2212459651b7eee39645755fc09fa600667148b2/assets/images/auroraview-logo.png).
+## Profile Assets
 
-No editable source for the original A, Python and Rust geometry has been located.
-The repository's small layered SVG is a separate icon. Faithful light/dark
-adaptations are under review. Reconstructed draft marks are not used by the profile.
+| File | Usage |
+| --- | --- |
+| `profile/assets/auroraview-logo-horizontal-dark.svg` | Organization profile dark-mode header lockup |
+| `profile/assets/auroraview-logo-horizontal-light.svg` | Organization profile light-mode header lockup |
+| `profile/assets/auroraview-appicon.svg` | Lossless v2 App Icon (Aurora Aperture) |
+| `profile/assets/auroraview.png` | 512×512 PNG avatar / icon export |
+| `profile/assets/auroraview-social-banner.png` | 1280×640 social preview banner |
+
+## Official Tagline
+
+`Rust-Powered WebView for Python & DCC`
+
+## Guidelines
+
+- Always prefer real application screenshots/GIFs over AI-generated concept illustrations in public profiles.
+- Use `<picture>` with `prefers-color-scheme: dark` / `light` for horizontal lockups on GitHub.
+- See full color tokens and export commands in [`BRAND.md`](https://github.com/try-auroraview/auroraview/blob/main/assets/brand/BRAND.md).
