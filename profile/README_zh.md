@@ -62,16 +62,13 @@
 
 ## 架构概览
 
-```mermaid
-flowchart TB
-    Host["宿主环境<br/>独立桌面应用 · Maya · Houdini · 3ds Max · Blender · Nuke · Unreal · Unity"]
-    Py["Python 层与宿主适配器<br/>QtWebView · AuroraView · run_desktop · Signals · State"]
-    Rust["Rust 核心与 MCP 运行时<br/>auroraview-core · auroraview-desktop · auroraview-plugins · auroraview-mcp · auroraview-pack"]
-    Web["系统原生 WebView<br/>WebView2 (Windows) · WKWebView (macOS) · WebKitGTK (Linux)"]
-    UI["现代 Web 前端与 Agent UI<br/>React / Vue / TypeScript · @auroraview/sdk · auroraview-agent-ui"]
-
-    Host --> Py --> Rust --> Web <--> UI
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/auroraview-architecture-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/auroraview-architecture-light.svg">
+    <img src="https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/auroraview-architecture-light.svg" alt="AuroraView 架构图 — 独立桌面与 DCC 宿主、Python 适配层、Rust 核心、系统原生 WebView 与现代前端" width="100%">
+  </picture>
+</p>
 
 ---
 

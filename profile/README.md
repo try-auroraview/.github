@@ -62,16 +62,13 @@ Real production-style tools built with AuroraView — no mockups, no heavy Elect
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    Host["Host Environment<br/>Standalone Desktop · Maya · Houdini · 3ds Max · Blender · Nuke · Unreal · Unity"]
-    Py["Python Layer & Host Adapters<br/>QtWebView · AuroraView · run_desktop · Signals · State"]
-    Rust["Rust Core & MCP Runtime<br/>auroraview-core · auroraview-desktop · auroraview-plugins · auroraview-mcp · auroraview-pack"]
-    Web["System Native WebView<br/>WebView2 (Windows) · WKWebView (macOS) · WebKitGTK (Linux)"]
-    UI["Modern Web Frontend & Agent UI<br/>React / Vue / TypeScript · @auroraview/sdk · auroraview-agent-ui"]
-
-    Host --> Py --> Rust --> Web <--> UI
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/auroraview-architecture-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/auroraview-architecture-light.svg">
+    <img src="https://raw.githubusercontent.com/try-auroraview/.github/main/profile/assets/auroraview-architecture-light.svg" alt="AuroraView Architecture — Desktop, DCC Hosts, Python Layer, Rust Core, System Native WebView, and Frontend UI" width="100%">
+  </picture>
+</p>
 
 ---
 
