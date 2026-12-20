@@ -14,8 +14,9 @@
 <p align="center">
   <a href="https://try-auroraview.github.io/zh/">官网</a> •
   <a href="https://try-auroraview.github.io/auroraview/zh/">中文文档</a> •
-  <a href="https://github.com/try-auroraview/auroraview">核心仓库</a> •
-  <a href="https://try-auroraview.github.io/ecosystem/">宿主支持矩阵</a> •
+  <a href="https://try-auroraview.github.io/zh/how-it-works/">工作原理</a> •
+  <a href="https://try-auroraview.github.io/zh/ecosystem/">宿主支持矩阵</a> •
+  <a href="https://try-auroraview.github.io/llms.txt">llms.txt</a> •
   <a href="https://github.com/try-auroraview/auroraview/releases">版本发布</a> •
   <a href="README.md">English</a>
 </p>
@@ -74,36 +75,40 @@
 
 ## 生态项目地图
 
-### 核心框架与 SDK
+### 核心框架、SDK 与工具链
 | 仓库 | 说明 |
 | --- | --- |
-| [auroraview](https://github.com/try-auroraview/auroraview) | Rust 核心、Python `abi3` 扩展包、CLI 打包器、插件系统与文档 |
-| [auroraview-web-sdk](https://github.com/try-auroraview/auroraview-web-sdk) | TypeScript 前端 SDK（强类型 IPC 桥、React / Vue 适配器） |
-| [auroraview-offscreen](https://github.com/try-auroraview/auroraview-offscreen) | 进程隔离的离屏渲染与输入传输层 |
+| [auroraview](https://github.com/try-auroraview/auroraview) | Rust 核心、Python `abi3` 扩展包、Qt/HWND 集成、插件系统与 VitePress 文档 |
+| [auroraview-web-sdk](https://github.com/try-auroraview/auroraview-web-sdk) | TypeScript 前端 SDK（`@auroraview/sdk` 强类型 IPC 桥、React / Vue 适配器与注入脚本） |
+| [auroraview-cli](https://github.com/try-auroraview/auroraview-cli) | 独立客户端运行时与应用打包工具链（`auroraview-cli`、`auroraview-pack`、`auroraview-protect`） |
+| [auroraview-offscreen](https://github.com/try-auroraview/auroraview-offscreen) | 面向自绘表面宿主的进程隔离离屏渲染与输入传输层 |
+| [try-auroraview.github.io](https://github.com/try-auroraview/try-auroraview.github.io) | 组织官网、架构说明、宿主验证矩阵与 `llms.txt` 入口 |
 
 ### AI 与 Agent 技术栈
 | 仓库 | 说明 |
 | --- | --- |
-| [auroraview-mcp](https://github.com/try-auroraview/auroraview-mcp) | Rust CDP-to-MCP 适配器与服务端，向 AI Agent 暴露实时 WebView 控制能力 |
-| [auroraview-ai](https://github.com/try-auroraview/auroraview-ai) | 支持 AG-UI / A2UI 与多模型提供商的 Python AI Agent 运行时 |
-| [auroraview-agent-ui](https://github.com/try-auroraview/auroraview-agent-ui) | 宿主无关的 React AI 对话与侧边栏工作区组件库 |
+| [auroraview-mcp](https://github.com/try-auroraview/auroraview-mcp) | 基于 `dcc-mcp-core` 的 Rust CDP-to-MCP `DccAdapter` 与 Python 工具/会话契约 |
+| [auroraview-ai](https://github.com/try-auroraview/auroraview-ai) | 支持 AG-UI / A2UI 与多模型提供商的 Rust / Python AI Agent 运行时 |
+| [auroraview-agent-ui](https://github.com/try-auroraview/auroraview-agent-ui) | 宿主无关的 React AI 对话与侧边栏工作区组件库（`@auroraview/agent-ui`） |
 
 ### DCC 与引擎宿主适配器
 | 仓库 | 目标宿主 / 引擎 |
 | --- | --- |
 | [auroraview-maya](https://github.com/try-auroraview/auroraview-maya) | Autodesk Maya（`QtWebView` 停靠与主线程调度） |
 | [auroraview-houdini](https://github.com/try-auroraview/auroraview-houdini) | SideFX Houdini（`QtWebView` 集成） |
+| [auroraview-3dsmax](https://github.com/try-auroraview/auroraview-3dsmax) | Autodesk 3ds Max（原生 Qt 所有权、快捷键与主线程调度） |
 | [auroraview-nuke](https://github.com/try-auroraview/auroraview-nuke) | Foundry Nuke（纯 Python 调度器与 Qt 适配器） |
-| [auroraview-blender](https://github.com/try-auroraview/auroraview-blender) | Blender 原生插件与悬浮工具窗 |
-| [auroraview-unreal](https://github.com/try-auroraview/auroraview-unreal) | Unreal Engine HWND / Slate 集成 |
-| [auroraview-unity](https://github.com/try-auroraview/auroraview-unity) | Unity Editor 原生 WebView2 面板集成 |
+| [auroraview-blender](https://github.com/try-auroraview/auroraview-blender) | Blender 原生插件与悬浮工具窗（实验性） |
+| [auroraview-unreal](https://github.com/try-auroraview/auroraview-unreal) | Unreal Engine HWND / Slate 集成（实验性） |
+| [auroraview-unity](https://github.com/try-auroraview/auroraview-unity) | Unity Editor 原生 WebView2 面板集成（预览版） |
 
-### 示例与 Showcase
+### 示例、应用与 Showcase
 | 仓库 | 说明 |
 | --- | --- |
 | [auroraview-dcc-shelves](https://github.com/try-auroraview/auroraview-dcc-shelves) | YAML 驱动的跨 DCC 动态工具架系统 |
-| [auroraview-maya-outliner](https://github.com/try-auroraview/auroraview-maya-outliner) | 生产级 Vue 3 + TypeScript Maya Outliner |
+| [auroraview-maya-outliner](https://github.com/try-auroraview/auroraview-maya-outliner) | Vue 3 + TypeScript Maya 场景大纲教学与参考应用 |
 | [auroraview-gallery](https://github.com/try-auroraview/auroraview-gallery) | 交互式特性与组件展示应用 |
+| [pyblish-auroraview](https://github.com/try-auroraview/pyblish-auroraview) | 支持原生 Qt 集成与可选 AI 辅助的 Pyblish Web 发布器 |
 
 ---
 
