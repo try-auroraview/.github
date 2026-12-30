@@ -23,6 +23,20 @@
 
 ---
 
+## Help shape our roadmap
+
+Star the projects you find most useful. Your stars help us decide where to
+invest more development time and resources.
+
+Open an issue in the relevant repository to report bugs, suggest features, or
+share your real desktop and DCC UI workflows. Your feedback helps us improve
+AuroraView and its SDKs.
+
+If we don't yet support a host application or integration you rely on, tell
+us what you need by [opening a request](https://github.com/try-auroraview/auroraview/issues).
+
+---
+
 ## Live Showcases
 
 Real production-style tools built with AuroraView — no mockups, no heavy Electron bundles:
